@@ -1,37 +1,24 @@
 package ua.edu.ucu.apps.flowerstore.user;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A "bloated" class: four constructors, and every new field adds more.
- * TODO: replace the constructors with the Builder below and make User immutable
- * (no setters, no public constructors). UserBuilderTest shows the exact API.
- */
-public class User {
-    private String name;
-    private int age;
-    private Gender gender;
-    private double weight;
-    private double height;
+/** An immutable user, created only with {@link #builder()}. */
+public final class User {
+    private final String name;
+    private final int age;
+    private final Gender gender;
+    private final double weight;
+    private final double height;
+    private final List<String> occupations;
 
-    public User(String name, int age, Gender gender, double weight, double height) {
-        this.name = name;
-        this.age = age;
-        this.gender = gender;
-        this.weight = weight;
-        this.height = height;
-    }
-
-    public User(String name, int age, Gender gender) {
-        this(name, age, gender, 0, 0);
-    }
-
-    public User(String name, Gender gender) {
-        this(name, 0, gender, 0, 0);
-    }
-
-    public User(String name) {
-        this(name, 0, null, 0, 0);
+    private User(Builder builder) {
+        this.name = builder.name;
+        this.age = builder.age;
+        this.gender = builder.gender;
+        this.weight = builder.weight;
+        this.height = builder.height;
+        this.occupations = List.copyOf(builder.occupations);
     }
 
     public static Builder builder() {
@@ -58,39 +45,70 @@ public class User {
         return height;
     }
 
+    /** An unmodifiable list. */
     public List<String> getOccupations() {
-        throw new UnsupportedOperationException("TODO");
+        return occupations;
     }
 
     public static final class Builder {
+        private String name;
+        private int age;
+        private Gender gender;
+        private double weight;
+        private double height;
+        private final List<String> occupations = new ArrayList<>();
+
+        private Builder() {
+        }
 
         public Builder name(String name) {
-            throw new UnsupportedOperationException("TODO");
+            this.name = name;
+            return this;
         }
 
         public Builder age(int age) {
-            throw new UnsupportedOperationException("TODO");
+            if (age < 0) {
+                throw new IllegalArgumentException("age must not be negative: " + age);
+            }
+            this.age = age;
+            return this;
         }
 
         public Builder gender(Gender gender) {
-            throw new UnsupportedOperationException("TODO");
+            this.gender = gender;
+            return this;
         }
 
         public Builder weight(double weight) {
-            throw new UnsupportedOperationException("TODO");
+            if (weight < 0) {
+                throw new IllegalArgumentException("weight must not be negative: " + weight);
+            }
+            this.weight = weight;
+            return this;
         }
 
         public Builder height(double height) {
-            throw new UnsupportedOperationException("TODO");
+            if (height < 0) {
+                throw new IllegalArgumentException("height must not be negative: " + height);
+            }
+            this.height = height;
+            return this;
         }
 
         /** Adds one occupation (like Lombok's @Singular). */
         public Builder occupation(String occupation) {
-            throw new UnsupportedOperationException("TODO");
+            if (occupation == null) {
+                throw new IllegalArgumentException("occupation must not be null");
+            }
+            occupations.add(occupation);
+            return this;
         }
 
         public User build() {
-            throw new UnsupportedOperationException("TODO");
+            if (name == null || name.isBlank()) {
+                throw new IllegalStateException("name is required");
+            }
+            return new User(this);
         }
     }
 }

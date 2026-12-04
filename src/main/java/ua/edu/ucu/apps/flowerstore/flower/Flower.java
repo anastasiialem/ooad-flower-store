@@ -1,49 +1,70 @@
 package ua.edu.ucu.apps.flowerstore.flower;
 
-/**
- * A single flower: sepal length, colour, price and type.
- * TODO: implement. getColor() returns the hex code ("#FF0000"); setters reject invalid values.
- */
+import java.util.Objects;
+
+/** A single flower: sepal length, colour, price and type. */
 public class Flower {
+    private double sepalLength;
+    private FlowerColor color;
+    private double price;
+    private final FlowerType flowerType;
 
     public Flower() {
         this(FlowerType.ROSE);
     }
 
     public Flower(FlowerType flowerType) {
-        // TODO
+        this.flowerType = Objects.requireNonNull(flowerType, "flowerType");
     }
 
     /** Copy constructor. */
     public Flower(Flower other) {
-        // TODO
+        Objects.requireNonNull(other, "other");
+        this.sepalLength = other.sepalLength;
+        this.color = other.color;
+        this.price = other.price;
+        this.flowerType = other.flowerType;
     }
 
     public double getSepalLength() {
-        throw new UnsupportedOperationException("TODO");
+        return sepalLength;
     }
 
     public void setSepalLength(double sepalLength) {
-        throw new UnsupportedOperationException("TODO");
+        if (sepalLength < 0) {
+            throw new IllegalArgumentException("sepal length must not be negative: " + sepalLength);
+        }
+        this.sepalLength = sepalLength;
     }
 
+    /** The hex code of the colour, or {@code null} if no colour was set. */
     public String getColor() {
-        throw new UnsupportedOperationException("TODO");
+        return color == null ? null : color.toString();
+    }
+
+    public boolean hasColor(FlowerColor expected) {
+        return color == expected;
     }
 
     public void setColor(FlowerColor color) {
-        throw new UnsupportedOperationException("TODO");
+        if (color == null) {
+            throw new IllegalArgumentException("color must not be null");
+        }
+        this.color = color;
     }
 
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return price;
     }
 
     public void setPrice(double price) {
-        throw new UnsupportedOperationException("TODO");
+        if (price < 0) {
+            throw new IllegalArgumentException("price must not be negative: " + price);
+        }
+        this.price = price;
     }
 
     public FlowerType getFlowerType() {
-        throw new UnsupportedOperationException("TODO");
+        return flowerType;
     }
 }
